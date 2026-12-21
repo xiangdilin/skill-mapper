@@ -32,7 +32,7 @@ button{font:inherit;color:inherit}
 .tnum{font-variant-numeric:tabular-nums}
 
 /* header */
-header.top{padding:64px 0 28px}
+header.top{padding:56px 0 8px}
 h1{font-size:clamp(44px,7vw,84px);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:0}
 .lede{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:36em;margin:22px 0 0;color:var(--ink)}
 .byline{margin:18px 0 0;color:var(--muted);font-size:14.5px;max-width:62em}
@@ -142,6 +142,134 @@ textarea{width:100%;min-height:96px;margin-top:14px;font-family:var(--serif);fon
 footer{margin:72px 0 0;padding:26px 0 48px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
 footer p{margin:4px 0}
 
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:56px}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}
+.brand svg{width:22px;height:22px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.l{display:block;padding:7px 11px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap}
+.nav a.l:hover{color:var(--ink);background:var(--soft)}
+.nav a.l.on{color:var(--ink);background:var(--soft)}
+section{scroll-margin-top:72px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;position:relative}
+.pipe::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:2px;background:var(--rule)}
+.step{position:relative;padding:0 14px}
+.step .n{width:32px;height:32px;border-radius:50%;background:var(--sheet);border:2px solid var(--pen);color:var(--pen);display:grid;place-items:center;font-weight:700;font-size:14px;position:relative;z-index:1}
+.step.person .n{border-color:var(--ink);color:var(--ink)}
+.step h3{font-size:16px;margin:14px 0 4px;letter-spacing:-.01em;line-height:1.3}
+.step p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.step .live{margin-top:10px;font-size:14px;font-weight:600;color:var(--ink)}
+.step .who{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--pen-soft);color:var(--pen)}
+.step.person .who{background:var(--soft);color:var(--ink)}
+.step .who{justify-self:start}
+
+/* threshold extras */
+.under{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:22px;align-items:start}
+.chart{width:100%;height:auto;display:block;margin-top:14px;overflow:visible}
+.chart .grid{stroke:var(--soft);stroke-width:1}
+.chart .ax{fill:var(--muted);font-size:11.5px;font-family:var(--sans)}
+.chart .l-auto{fill:none;stroke:var(--pen);stroke-width:2.5}
+.chart .l-bad{fill:none;stroke:var(--flag);stroke-width:2.5}
+.chart .a-auto{fill:var(--pen-soft);opacity:.55}
+.chart .cur{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.chart .lab{font-size:12.5px;font-weight:600;font-family:var(--sans)}
+.est-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:16px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.field input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+.est-out{font-family:var(--serif);font-size:17.5px;line-height:1.6;margin:18px 0 0}
+.est-out b{font-family:var(--sans);font-weight:700}
+.fine{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+
+/* catalog tools */
+.tools{display:flex;gap:8px;padding:10px 10px 0}
+.tools input,.tools select{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:7px 10px}
+.count{padding:8px 16px 0;color:var(--muted);font-size:13px}
+.item-tags{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
+.mini{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--muted);font-weight:500}
+
+/* review queue */
+.queue{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;margin-top:22px;overflow:hidden}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 26px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.q-prog{flex:1;min-width:200px;max-width:420px}
+.q-prog .bar{height:6px}
+.q-prog .bar i{background:var(--ok)}
+.q-prog span{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.q-body{display:grid;grid-template-columns:1.3fr 1fr;gap:0}
+.q-text{padding:26px;border-right:1px solid var(--rule)}
+.q-text h3{margin:0;font-size:22px;letter-spacing:-.015em;line-height:1.2}
+.q-text .desc{font-size:18px;margin-top:14px}
+.q-side{padding:26px;background:var(--bg)}
+.q-side h4{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:600}
+.sugg{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.sugg .c{font-weight:600}
+.sugg .c.low{color:var(--flag)}
+.kbd{font-size:12px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 5px;margin-left:6px;color:var(--muted);background:var(--sheet);font-weight:600}
+.q-empty{padding:34px 26px;color:var(--muted)}
+.q-empty b{color:var(--ink)}
+
+.btn .kbd{background:transparent;border-color:currentColor;color:inherit;opacity:.75}
+.why{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:14.5px;color:var(--muted)}
+.why b{color:var(--flag);font-weight:600}
+.chart-key{display:flex;gap:18px;margin-top:14px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.chart-key span{display:inline-flex;align-items:center;gap:7px}
+.chart-key i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.about-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;margin-top:22px;align-items:start}
+.me{position:sticky;top:84px;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:22px}
+.me .name{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.me .role{color:var(--muted);font-size:14px;margin-top:4px;line-height:1.45}
+.me dl{margin:16px 0 0;font-size:14px}
+.me dt{color:var(--muted);font-size:12.5px;margin-top:12px}
+.me dd{margin:2px 0 0;font-weight:500}
+.me .links{display:flex;gap:14px;margin-top:16px;font-size:14px;font-weight:600}
+@media (max-width:880px){.about-grid{grid-template-columns:1fr;gap:20px}.me{position:static}}
+/* findings */
+.skills-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+.skills-table th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:0 10px 10px 0;border-bottom:1px solid var(--rule)}
+.skills-table td{padding:11px 10px 11px 0;border-bottom:1px solid var(--soft);vertical-align:middle}
+.skills-table .sk{font-weight:600}
+.skills-table .df{font-size:13px;color:var(--muted);font-weight:400;margin-top:2px;max-width:30em}
+.meter{display:flex;align-items:center;gap:8px;min-width:120px}
+.meter .bar{flex:1;height:7px}
+.meter b{font-weight:600;width:38px;text-align:right}
+.note{font-size:13.5px;white-space:nowrap}
+.note.warn{color:var(--flag);font-weight:600}
+.note.fine2{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px;background:var(--soft)}
+.split i{display:block;height:100%}
+.split .s1{background:var(--flag)} .split .s2{background:var(--ink);opacity:.75}
+.split-key{display:flex;gap:16px;margin-top:8px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.split-key span{display:inline-flex;align-items:center;gap:6px}
+.split-key i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.sample{margin-top:14px;border-top:1px solid var(--rule)}
+.sample div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.sample .v-ok{color:var(--ok);font-weight:600;white-space:nowrap}
+.sample .v-bad{color:var(--flag);font-weight:600;text-align:right}
+.log{margin-top:12px}
+.log div{padding:9px 0;border-bottom:1px solid var(--soft);font-size:14.5px}
+.log .add{color:var(--ok);font-weight:600}
+.log .rm{color:var(--flag);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px;align-items:start}
+.panel.wide{grid-column:1 / -1}
+
+@media (max-width:880px){
+  .pipe{grid-template-columns:1fr;gap:18px}
+  .pipe::before{left:15px;right:auto;top:10px;bottom:10px;width:2px;height:auto}
+  .step{display:grid;grid-template-columns:32px 1fr;column-gap:14px;padding:0}
+  .step .n{grid-row:1 / span 4}
+  .step h3{margin-top:4px}
+  .under,.three,.q-body{grid-template-columns:1fr}
+  .q-text{border-right:0;border-bottom:1px solid var(--rule)}
+  .nav .wrap{height:auto;padding-top:8px;padding-bottom:8px;flex-direction:column;align-items:flex-start;gap:4px}
+  .nav ul{width:100%}
+}
+@media (max-width:560px){.est-grid{grid-template-columns:1fr}.q-text,.q-side{padding:20px}.q-head{padding:16px 20px}}
+
 @media (max-width:880px){
   .catalog,.two{grid-template-columns:1fr}
   .items{max-height:320px}
@@ -159,15 +287,41 @@ footer p{margin:4px 0}
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--pen)"/><rect x="7" y="9" width="18" height="3" rx="1.5" fill="#fff"/><rect x="7" y="15" width="12" height="3" rx="1.5" fill="#FFE45C"/><rect x="7" y="21" width="15" height="3" rx="1.5" fill="#fff"/></svg>Skill Mapper</a>
+    <ul>
+      <li><a class="l" href="#how">How it works</a></li>
+      <li><a class="l" href="#threshold">Threshold</a></li>
+      <li><a class="l" href="#catalog">Catalog</a></li>
+      <li><a class="l" href="#review">Review queue</a></li>
+      <li><a class="l" href="#findings">Findings</a></li>
+      <li><a class="l" href="#about">About me</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="wrap" id="top">
 
 <header class="top">
   <h1>Skill Mapper</h1>
   <p class="lede">Every course in a large catalog needs skill tags before people can find it. This prototype lets a model make the first pass and sends the tags it isn’t sure about to a person.</p>
-  <p class="byline">Built by <strong>Dakota Lin</strong> with Claude, for the OpenSesame AI internship. The 24 courses, their reference labels, and the model’s outputs are all synthetic. Nothing on this page calls a live model.</p>
+  <p class="byline">Built by <strong>Dakota Lin</strong> with Claude, for the OpenSesame AI internship. The <span class="tnum" data-n></span> courses, their reference labels, and the model’s outputs are all synthetic. Nothing on this page calls a live model.</p>
 </header>
 
-<div class="ruler-sheet" aria-labelledby="ruler-title">
+<section id="how" aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <p class="sec-intro">The model handles the repetitive first pass. People step in where the model is unsure, and regular spot checks catch what confidence scores can’t.</p>
+  <div class="pipe">
+    <div class="step"><div class="n">1</div><h3>Read the course</h3><p>Title and description go in, nothing else.</p><div class="live tnum" id="p1"></div><span class="who">Model</span></div>
+    <div class="step"><div class="n">2</div><h3>Suggest tags with evidence</h3><p>Each tag comes with a confidence score and the phrase it was based on.</p><div class="live tnum" id="p2"></div><span class="who">Model</span></div>
+    <div class="step"><div class="n">3</div><h3>Check confidence</h3><p>If every tag clears the threshold, the course is approved.</p><div class="live tnum" id="p3"></div><span class="who">Rule</span></div>
+    <div class="step person"><div class="n">4</div><h3>Review the uncertain ones</h3><p>A person accepts or corrects the tags.</p><div class="live tnum" id="p4"></div><span class="who">Person</span></div>
+    <div class="step person"><div class="n">5</div><h3>Spot-check and improve</h3><p>Sample approved courses, log corrections, and fix the prompt or taxonomy.</p><div class="live tnum" id="p5"></div><span class="who">Person</span></div>
+  </div>
+</section>
+
+<section id="threshold" aria-labelledby="ruler-title">
+<div class="ruler-sheet">
   <div class="ruler-head">
     <h2 id="ruler-title">How sure should the model be?</h2>
     <div class="legend" aria-hidden="true">
@@ -181,38 +335,82 @@ footer p{margin:4px 0}
     <div class="axis"></div>
   </div>
   <div class="slider">
-    <label for="thr" class="visually-hidden" style="position:absolute;left:-9999px">Confidence threshold</label>
+    <label for="thr" style="position:absolute;left:-9999px">Confidence threshold</label>
     <input type="range" id="thr" min="0.50" max="1.00" step="0.01" value="0.85" aria-describedby="summary">
   </div>
   <p class="summary tnum" id="summary" aria-live="polite"></p>
   <p class="reviewed-note" id="reviewed-note"></p>
 </div>
+<div class="under">
+  <div class="panel">
+    <h3>The trade-off at every threshold</h3>
+    <div class="prose"><p>Lowering the threshold approves more courses without a person, and lets more mistakes through. The dashed line is the threshold you set above.</p></div>
+    <div class="chart-key" aria-hidden="true"><span><i style="background:var(--pen)"></i>Approved automatically</span><span><i style="background:var(--flag)"></i>Approved but wrong</span></div>
+    <svg class="chart" id="chart" viewBox="0 0 560 250" role="img" aria-label="Courses approved automatically and approved but wrong, at each threshold"></svg>
+  </div>
+  <div class="panel">
+    <h3>What this could mean at catalog scale</h3>
+    <div class="est-grid">
+      <div class="field"><label for="e-n">Courses in the catalog</label><input id="e-n" type="number" min="100" step="100" value="65000"></div>
+      <div class="field"><label for="e-m">Minutes to tag one by hand</label><input id="e-m" type="number" min="0.5" step="0.5" value="4"></div>
+      <div class="field"><label for="e-r">Minutes to review a suggestion</label><input id="e-r" type="number" min="0.5" step="0.5" value="1.5"></div>
+      <div class="field"><label for="e-s">Spot-check rate (%)</label><input id="e-s" type="number" min="0" max="100" step="1" value="5"></div>
+    </div>
+    <p class="est-out tnum" id="est-out" aria-live="polite"></p>
+    <p class="fine">Rates come from this synthetic sample, so read this as an illustration of the trade-off, not a forecast. 65,000 is roughly the size of OpenSesame’s course library.</p>
+  </div>
+</div>
+</section>
 
-<section aria-labelledby="cat-title">
+<section id="catalog" aria-labelledby="cat-title">
   <h2 id="cat-title">The catalog</h2>
-  <p class="sec-intro">Each dot above is one course. Pick a course to see the tags the model suggested, the words it based them on, and how it compares with the reference labels. Courses below the threshold can be reviewed here.</p>
+  <p class="sec-intro">Pick a course to see the tags the model suggested, the words it based them on, and how they compare with the reference labels.</p>
   <div class="catalog">
     <div class="list">
-      <div class="filters" role="group" aria-label="Filter courses">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search courses" aria-label="Search courses">
+        <select id="sk" aria-label="Filter by skill"><option value="">All skills</option></select>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by status">
         <button type="button" data-f="all" aria-pressed="true">All</button>
         <button type="button" data-f="review" aria-pressed="false">Needs review</button>
         <button type="button" data-f="auto" aria-pressed="false">Approved</button>
       </div>
+      <div class="count tnum" id="count"></div>
       <div class="items" id="items"></div>
     </div>
     <article class="card" id="card" aria-live="polite"></article>
   </div>
 </section>
 
-<section aria-labelledby="limits-title">
-  <h2 id="limits-title">What the threshold can and can’t do</h2>
-  <div class="two">
+<section id="review" aria-labelledby="rev-title">
+  <h2 id="rev-title">Review queue</h2>
+  <p class="sec-intro">Work through the courses below the threshold one at a time, the way a reviewer would. Your decisions are saved in this browser and feed the findings below.</p>
+  <div class="queue" id="queue"></div>
+</section>
+
+<section id="findings" aria-labelledby="find-title">
+  <h2 id="find-title">Findings</h2>
+  <p class="sec-intro">Where the model does well, where it slips, and what a team would change next.</p>
+  <div class="three">
+    <div class="panel wide">
+      <h3>Accuracy by skill</h3>
+      <div class="prose"><p>Precision asks how often a suggested tag is right. Recall asks how many of the correct tags the model found.</p></div>
+      <div class="table-wrap"><table class="skills-table tnum" id="skills-table"></table></div>
+    </div>
     <div class="panel">
-      <h3>Confidence can’t flag a tag that was never suggested</h3>
-      <div class="prose">
-        <p>A threshold only looks at tags the model proposed. In <button class="linkbtn" data-goto="9">Inclusive Hiring Practices</button>, the model is 92% sure about Inclusion &amp; Belonging and simply never suggests Leadership &amp; Management, even though the course is written for hiring managers. It sails through any threshold up to 0.92.</p>
-        <p>The fix isn’t a higher threshold. It’s a small, regular spot check of approved courses, so that missing tags get noticed and the prompt or taxonomy gets better over time.</p>
-      </div>
+      <h3>How the mistakes break down</h3>
+      <div class="prose" id="err-text"></div>
+      <div class="split" id="split" aria-hidden="true"></div>
+      <div class="split-key"><span><i style="background:var(--flag)"></i>Extra tag</span><span><i style="background:var(--ink);opacity:.75"></i>Missing tag</span></div>
+      <div class="prose"><p>Confidence can only flag a tag the model proposed. In <button class="linkbtn" data-goto="33">Safety Walks for First-Line Supervisors</button>, the model never suggests Leadership &amp; Management, so the course passes any threshold up to 0.94. That’s what spot checks are for.</p></div>
+    </div>
+    <div class="panel">
+      <h3>Run a spot check</h3>
+      <div class="prose"><p>Draw five approved courses at random and compare them with the reference labels, as a reviewer would once a week.</p></div>
+      <div class="actions"><button class="btn" type="button" id="spot-btn">Draw five courses</button></div>
+      <div class="try-out" id="spot-out" aria-live="polite"></div>
+      <div class="sample" id="spot-list"></div>
     </div>
     <div class="panel">
       <h3>Compared with keyword matching</h3>
@@ -224,11 +422,31 @@ footer p{margin:4px 0}
       <div class="actions"><button class="btn ghost" type="button" id="try-btn">Suggest tags</button></div>
       <div class="try-out" id="try-out" aria-live="polite"></div>
     </div>
+    <div class="panel">
+      <h3>Corrections log</h3>
+      <div class="prose"><p>Every change a reviewer makes is a signal. Patterns here are what you’d bring back to the prompt or the taxonomy.</p></div>
+      <div class="log" id="log"></div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="csv-btn">Download tags as CSV</button>
+        <button class="btn ghost" type="button" id="clear-btn">Clear my reviews</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<section aria-labelledby="about-title">
+<section id="about" aria-labelledby="about-title">
   <h2 id="about-title">About me</h2>
+  <div class="about-grid">
+  <aside class="me">
+    <div class="name">Dakota Lin</div>
+    <div class="role">Applying to the AI and Data Ops (Workforce Reinvention) team</div>
+    <dl>
+      <dt>Studying</dt><dd>M.S., Computational and Mathematical Engineering, Stanford</dd>
+      <dt>Working on</dt><dd>Global aquaculture mapping with satellite imagery and machine learning</dd>
+      <dt>Before that</dt><dd>AI &amp; Data Science Intern, iStarshine; two UCLA research programs applying AI to health and justice</dd>
+    </dl>
+    <div class="links"><a href="https://github.com/xiangdilin/portfolio">Portfolio</a><a href="https://www.linkedin.com/in/xiangdi-lin/">LinkedIn</a></div>
+  </aside>
   <div class="about">
     <div class="qa">
       <h3>How do you see OpenSesame fitting into your career journey?</h3>
@@ -252,23 +470,28 @@ footer p{margin:4px 0}
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <footer>
-  <p>Skill Mapper is a prototype. Course descriptions, publishers, reference labels, and model outputs are synthetic and were written to include the kinds of mistakes a real model makes. Review decisions are kept only in this browser tab.</p>
+  <p>Skill Mapper is a prototype. Course descriptions, publishers, reference labels, and model outputs are synthetic and were written to include the kinds of mistakes a real model makes. Review decisions are saved only in this browser.</p>
   <p>Built by Dakota Lin with Claude. Source on <a href="https://github.com/xiangdilin/skill-mapper">GitHub</a>.</p>
 </footer>
 
 </div>
-<script id="data" type="application/json">{"skills": {"privacy": "Data Privacy & Security", "safety": "Workplace Safety", "compliance": "Regulatory Compliance", "leadership": "Leadership & Management", "communication": "Communication", "ai": "AI Literacy", "data": "Data Analysis", "service": "Customer Service", "inclusion": "Inclusion & Belonging", "project": "Project Management", "finance": "Financial Acumen", "wellbeing": "Wellbeing & Resilience"}, "keywords": {"privacy": ["personal data", "privacy", "phishing", "password", "breach", "cybersecurity"], "safety": ["safety", "hazard", "forklift", "ladder", "injury", "ppe"], "compliance": ["gdpr", "osha", "regulation", "anti-bribery", "compliance", "laws"], "leadership": ["manager", "managers", "leader", "leads", "supervisor", "supervisors"], "communication": ["communication", "presentation", "writing", "feedback", "conversation", "conversations"], "ai": ["generative ai", "prompt", "prompts", "ai tools", "machine learning"], "data": ["excel", "sql", "dashboard", "dashboards", "data analysis", "trends"], "service": ["customer", "customers", "client", "clients"], "inclusion": ["inclusive", "inclusion", "bias", "diversity", "accessible"], "project": ["project", "sprint", "sprints", "agile", "scrum", "deadlines"], "finance": ["budget", "profit", "loss", "financial", "pricing", "cost"], "wellbeing": ["burnout", "stress", "mindfulness", "wellbeing", "resilience", "sleep"]}, "courses": [{"id": 1, "title": "Handling Customer Data Under GDPR", "publisher": "Northbridge Learning", "minutes": 35, "description": "Learn how to collect, store, and share customer personal data in line with GDPR. Covers lawful bases for processing, data subject requests, and what to do in the first 72 hours after a breach.", "gold": ["privacy", "compliance"], "pred": [{"skill": "privacy", "conf": 0.97, "evidence": "customer personal data"}, {"skill": "compliance", "conf": 0.93, "evidence": "in line with GDPR"}]}, {"id": 2, "title": "Forklift Operation Essentials", "publisher": "Keystone Safety Media", "minutes": 50, "description": "Pre-shift inspections, load limits, and safe driving around pedestrians for warehouse forklift operators. Ends with a practical checklist supervisors can sign off on.", "gold": ["safety"], "pred": [{"skill": "safety", "conf": 0.98, "evidence": "safe driving around pedestrians"}]}, {"id": 3, "title": "Leading Through Change", "publisher": "Halden & Rowe", "minutes": 40, "description": "For new managers guiding a team through a reorganization. Practice explaining difficult decisions, running one-on-ones, and keeping morale steady when roles shift.", "gold": ["leadership", "communication"], "pred": [{"skill": "leadership", "conf": 0.95, "evidence": "new managers guiding a team"}, {"skill": "communication", "conf": 0.81, "evidence": "explaining difficult decisions"}]}, {"id": 4, "title": "Prompting Basics for Everyday Work", "publisher": "Lumen Path", "minutes": 25, "description": "A hands-on introduction to generative AI assistants: writing clear prompts, checking outputs for errors, and knowing when not to paste sensitive information into a chat.", "gold": ["ai"], "pred": [{"skill": "ai", "conf": 0.96, "evidence": "generative AI assistants"}, {"skill": "privacy", "conf": 0.62, "evidence": "sensitive information"}]}, {"id": 5, "title": "Excel Pivot Tables in an Afternoon", "publisher": "Gridline Academy", "minutes": 45, "description": "Summarize thousands of rows in seconds. Build pivot tables, group dates by month, and add slicers so colleagues can filter the results themselves.", "gold": ["data"], "pred": [{"skill": "data", "conf": 0.94, "evidence": "Build pivot tables"}]}, {"id": 6, "title": "De-escalating Difficult Customer Calls", "publisher": "Clearwater Training", "minutes": 30, "description": "Techniques for staying calm when a caller is upset: active listening, acknowledging the problem, and using calm language to move toward a fix the customer accepts.", "gold": ["service", "communication"], "pred": [{"skill": "service", "conf": 0.95, "evidence": "a caller is upset"}, {"skill": "communication", "conf": 0.88, "evidence": "active listening"}]}, {"id": 7, "title": "Spotting Phishing: A Guide for Team Leads", "publisher": "Northbridge Learning", "minutes": 20, "description": "Team leads learn to recognize phishing emails, report suspicious links, and walk their teams through what to do after someone clicks.", "gold": ["privacy"], "pred": [{"skill": "privacy", "conf": 0.96, "evidence": "recognize phishing emails"}, {"skill": "leadership", "conf": 0.9, "evidence": "Team leads"}]}, {"id": 8, "title": "Budgeting Fundamentals for Non-Finance Managers", "publisher": "Ledgerwise", "minutes": 55, "description": "Understand where your department's numbers come from. Learn to build and defend a budget, read variance reports, and plan for one-time costs.", "gold": ["finance"], "pred": [{"skill": "finance", "conf": 0.93, "evidence": "build and defend a budget"}, {"skill": "leadership", "conf": 0.58, "evidence": "your department"}]}, {"id": 9, "title": "Inclusive Hiring Practices", "publisher": "Halden & Rowe", "minutes": 40, "description": "Help hiring managers write job posts that widen the applicant pool, structure interviews to reduce bias, and give every candidate a consistent experience.", "gold": ["inclusion", "leadership"], "pred": [{"skill": "inclusion", "conf": 0.92, "evidence": "structure interviews to reduce bias"}]}, {"id": 10, "title": "Agile Sprints Without the Jargon", "publisher": "Tandem Works", "minutes": 35, "description": "Plan two-week sprints, run a fifteen-minute standup, and hold retrospectives that lead to real changes in how the team works.", "gold": ["project"], "pred": [{"skill": "project", "conf": 0.95, "evidence": "Plan two-week sprints"}]}, {"id": 11, "title": "Burnout Prevention for Remote Teams", "publisher": "Stillwater Learning", "minutes": 30, "description": "Recognize early signs of burnout in yourself and others, set boundaries for after-hours messages, and build recovery habits that fit a remote schedule.", "gold": ["wellbeing"], "pred": [{"skill": "wellbeing", "conf": 0.9, "evidence": "early signs of burnout"}, {"skill": "communication", "conf": 0.55, "evidence": "after-hours messages"}]}, {"id": 12, "title": "Writing Status Updates People Actually Read", "publisher": "Tandem Works", "minutes": 20, "description": "Turn a week of work into five lines your project stakeholders will read: what moved, what is blocked, and what you need from them.", "gold": ["communication", "project"], "pred": [{"skill": "communication", "conf": 0.94, "evidence": "five lines your project stakeholders will read"}, {"skill": "project", "conf": 0.72, "evidence": "what is blocked"}]}, {"id": 13, "title": "Anti-Bribery and Corruption Essentials", "publisher": "Meridian Compliance", "minutes": 30, "description": "What counts as a bribe, how gifts and hospitality are treated under anti-bribery laws, and how to raise a concern without fear of retaliation.", "gold": ["compliance"], "pred": [{"skill": "compliance", "conf": 0.97, "evidence": "under anti-bribery laws"}]}, {"id": 14, "title": "Reading a Profit and Loss Statement", "publisher": "Ledgerwise", "minutes": 30, "description": "Walk line by line through a profit and loss statement, from revenue to net income, and learn which numbers a manager can actually influence.", "gold": ["finance"], "pred": [{"skill": "finance", "conf": 0.96, "evidence": "a profit and loss statement"}]}, {"id": 15, "title": "Ladder Safety and Working at Heights", "publisher": "Keystone Safety Media", "minutes": 25, "description": "Choose the right ladder, set it at a safe angle, and know when a task needs fall protection instead. Includes the most common causes of falls at work.", "gold": ["safety"], "pred": [{"skill": "safety", "conf": 0.97, "evidence": "fall protection"}]}, {"id": 16, "title": "Coaching Conversations for Supervisors", "publisher": "Halden & Rowe", "minutes": 45, "description": "A practical model for one-to-one coaching: asking open questions, giving specific feedback, and agreeing on next steps your direct reports own.", "gold": ["leadership", "communication"], "pred": [{"skill": "leadership", "conf": 0.92, "evidence": "your direct reports"}, {"skill": "communication", "conf": 0.86, "evidence": "giving specific feedback"}]}, {"id": 17, "title": "Responsible AI Use Policy Walkthrough", "publisher": "Meridian Compliance", "minutes": 20, "description": "Walk through your organization's acceptable-use rules for AI tools: which tools are approved, what data may be entered, and how to disclose AI-assisted work.", "gold": ["ai", "compliance"], "pred": [{"skill": "ai", "conf": 0.94, "evidence": "acceptable-use rules for AI tools"}, {"skill": "privacy", "conf": 0.77, "evidence": "what data may be entered"}]}, {"id": 18, "title": "Building Dashboards Your Stakeholders Trust", "publisher": "Gridline Academy", "minutes": 50, "description": "Choose the right chart for each question, label units clearly, and explain the numbers to stakeholders who were not in the analysis.", "gold": ["data", "communication"], "pred": [{"skill": "data", "conf": 0.93, "evidence": "Choose the right chart"}, {"skill": "communication", "conf": 0.68, "evidence": "explain the numbers to stakeholders"}]}, {"id": 19, "title": "Serving Customers with Disabilities", "publisher": "Clearwater Training", "minutes": 30, "description": "Offer accessible service in person, by phone, and online, and learn respectful language for asking a customer what support they need.", "gold": ["service", "inclusion"], "pred": [{"skill": "service", "conf": 0.91, "evidence": "asking a customer what support they need"}, {"skill": "inclusion", "conf": 0.79, "evidence": "accessible service"}]}, {"id": 20, "title": "Hazard Communication (HazCom) Training", "publisher": "Keystone Safety Media", "minutes": 40, "description": "Read safety data sheets and container labels, store chemicals correctly, and meet the training requirements of OSHA's Hazard Communication Standard.", "gold": ["safety", "compliance"], "pred": [{"skill": "safety", "conf": 0.95, "evidence": "store chemicals correctly"}, {"skill": "compliance", "conf": 0.87, "evidence": "OSHA's Hazard Communication Standard"}]}, {"id": 21, "title": "Running Effective Meetings", "publisher": "Tandem Works", "minutes": 25, "description": "Send an agenda people read, keep discussions on track, and close every meeting with clear action items and owners.", "gold": ["communication"], "pred": [{"skill": "communication", "conf": 0.89, "evidence": "keep discussions on track"}, {"skill": "project", "conf": 0.84, "evidence": "clear action items and owners"}]}, {"id": 22, "title": "Introduction to SQL for Analysts", "publisher": "Gridline Academy", "minutes": 60, "description": "Write SELECT queries, join tables, and aggregate results with GROUP BY to answer everyday business questions from a database.", "gold": ["data"], "pred": [{"skill": "data", "conf": 0.97, "evidence": "Write SELECT queries"}]}, {"id": 23, "title": "Negotiating Vendor Contracts", "publisher": "Ledgerwise", "minutes": 35, "description": "Prepare for a vendor negotiation, compare pricing terms across bids, and hold your position on what matters while staying on good terms.", "gold": ["finance", "communication"], "pred": [{"skill": "finance", "conf": 0.74, "evidence": "compare pricing terms across bids"}, {"skill": "communication", "conf": 0.71, "evidence": "hold your position on what matters"}]}, {"id": 24, "title": "Mindfulness Breaks at Work", "publisher": "Stillwater Learning", "minutes": 15, "description": "Short guided exercises you can do between meetings to reset your attention and lower stress during a busy day.", "gold": ["wellbeing"], "pred": [{"skill": "wellbeing", "conf": 0.93, "evidence": "lower stress during a busy day"}]}]}</script>
+<script id="data" type="application/json">{"skills": {"privacy": "Data Privacy & Security", "safety": "Workplace Safety", "compliance": "Regulatory Compliance", "leadership": "Leadership & Management", "communication": "Communication", "ai": "AI Literacy", "data": "Data Analysis", "service": "Customer Service", "inclusion": "Inclusion & Belonging", "project": "Project Management", "finance": "Financial Acumen", "wellbeing": "Wellbeing & Resilience"}, "definitions": {"privacy": "Protecting personal data, accounts, and systems from misuse or attack.", "safety": "Preventing injuries and hazards in the physical workplace.", "compliance": "Following laws, regulations, and required company policies.", "leadership": "Managing people: guiding, coaching, and deciding for a team.", "communication": "Writing, speaking, and listening so others understand and act.", "ai": "Using AI tools well and knowing their limits.", "data": "Working with numbers, tables, and charts to answer questions.", "service": "Helping customers and resolving their problems.", "inclusion": "Fair, accessible, and respectful practices for everyone.", "project": "Planning work, tracking progress, and managing risks and deadlines.", "finance": "Understanding budgets, costs, and financial statements.", "wellbeing": "Managing stress and sustaining energy at work."}, "keywords": {"privacy": ["personal data", "privacy", "phishing", "password", "breach", "cybersecurity"], "safety": ["safety", "hazard", "forklift", "ladder", "injury", "ppe"], "compliance": ["gdpr", "osha", "regulation", "anti-bribery", "compliance", "laws"], "leadership": ["manager", "managers", "leader", "leads", "supervisor", "supervisors"], "communication": ["communication", "presentation", "writing", "feedback", "conversation", "conversations"], "ai": ["generative ai", "prompt", "prompts", "ai tools", "machine learning"], "data": ["excel", "sql", "dashboard", "dashboards", "data analysis", "trends"], "service": ["customer", "customers", "client", "clients"], "inclusion": ["inclusive", "inclusion", "bias", "diversity", "accessible"], "project": ["project", "sprint", "sprints", "agile", "scrum", "deadlines"], "finance": ["budget", "profit", "loss", "financial", "pricing", "cost"], "wellbeing": ["burnout", "stress", "mindfulness", "wellbeing", "resilience", "sleep"]}, "courses": [{"id": 1, "title": "Handling Customer Data Under GDPR", "publisher": "Northbridge Learning", "minutes": 35, "description": "Learn how to collect, store, and share customer personal data in line with GDPR. Covers lawful bases for processing, data subject requests, and what to do in the first 72 hours after a breach.", "gold": ["privacy", "compliance"], "pred": [{"skill": "privacy", "conf": 0.97, "evidence": "customer personal data"}, {"skill": "compliance", "conf": 0.93, "evidence": "in line with GDPR"}]}, {"id": 2, "title": "Forklift Operation Essentials", "publisher": "Keystone Safety Media", "minutes": 50, "description": "Pre-shift inspections, load limits, and safe driving around pedestrians for warehouse forklift operators. Ends with a practical checklist supervisors can sign off on.", "gold": ["safety"], "pred": [{"skill": "safety", "conf": 0.98, "evidence": "safe driving around pedestrians"}]}, {"id": 3, "title": "Leading Through Change", "publisher": "Halden & Rowe", "minutes": 40, "description": "For new managers guiding a team through a reorganization. Practice explaining difficult decisions, running one-on-ones, and keeping morale steady when roles shift.", "gold": ["leadership", "communication"], "pred": [{"skill": "leadership", "conf": 0.95, "evidence": "new managers guiding a team"}, {"skill": "communication", "conf": 0.81, "evidence": "explaining difficult decisions"}]}, {"id": 4, "title": "Prompting Basics for Everyday Work", "publisher": "Lumen Path", "minutes": 25, "description": "A hands-on introduction to generative AI assistants: writing clear prompts, checking outputs for errors, and knowing when not to paste sensitive information into a chat.", "gold": ["ai"], "pred": [{"skill": "ai", "conf": 0.96, "evidence": "generative AI assistants"}, {"skill": "privacy", "conf": 0.62, "evidence": "sensitive information"}]}, {"id": 5, "title": "Excel Pivot Tables in an Afternoon", "publisher": "Gridline Academy", "minutes": 45, "description": "Summarize thousands of rows in seconds. Build pivot tables, group dates by month, and add slicers so colleagues can filter the results themselves.", "gold": ["data"], "pred": [{"skill": "data", "conf": 0.94, "evidence": "Build pivot tables"}]}, {"id": 6, "title": "De-escalating Difficult Customer Calls", "publisher": "Clearwater Training", "minutes": 30, "description": "Techniques for staying calm when a caller is upset: active listening, acknowledging the problem, and using calm language to move toward a fix the customer accepts.", "gold": ["service", "communication"], "pred": [{"skill": "service", "conf": 0.95, "evidence": "a caller is upset"}, {"skill": "communication", "conf": 0.88, "evidence": "active listening"}]}, {"id": 7, "title": "Spotting Phishing: A Guide for Team Leads", "publisher": "Northbridge Learning", "minutes": 20, "description": "Team leads learn to recognize phishing emails, report suspicious links, and walk their teams through what to do after someone clicks.", "gold": ["privacy"], "pred": [{"skill": "privacy", "conf": 0.96, "evidence": "recognize phishing emails"}, {"skill": "leadership", "conf": 0.9, "evidence": "Team leads"}]}, {"id": 8, "title": "Budgeting Fundamentals for Non-Finance Managers", "publisher": "Ledgerwise", "minutes": 55, "description": "Understand where your department's numbers come from. Learn to build and defend a budget, read variance reports, and plan for one-time costs.", "gold": ["finance"], "pred": [{"skill": "finance", "conf": 0.93, "evidence": "build and defend a budget"}, {"skill": "leadership", "conf": 0.58, "evidence": "your department"}]}, {"id": 9, "title": "Inclusive Hiring Practices", "publisher": "Halden & Rowe", "minutes": 40, "description": "Help hiring managers write job posts that widen the applicant pool, structure interviews to reduce bias, and give every candidate a consistent experience.", "gold": ["inclusion", "leadership"], "pred": [{"skill": "inclusion", "conf": 0.92, "evidence": "structure interviews to reduce bias"}]}, {"id": 10, "title": "Agile Sprints Without the Jargon", "publisher": "Tandem Works", "minutes": 35, "description": "Plan two-week sprints, run a fifteen-minute standup, and hold retrospectives that lead to real changes in how the team works.", "gold": ["project"], "pred": [{"skill": "project", "conf": 0.95, "evidence": "Plan two-week sprints"}]}, {"id": 11, "title": "Burnout Prevention for Remote Teams", "publisher": "Stillwater Learning", "minutes": 30, "description": "Recognize early signs of burnout in yourself and others, set boundaries for after-hours messages, and build recovery habits that fit a remote schedule.", "gold": ["wellbeing"], "pred": [{"skill": "wellbeing", "conf": 0.9, "evidence": "early signs of burnout"}, {"skill": "communication", "conf": 0.55, "evidence": "after-hours messages"}]}, {"id": 12, "title": "Writing Status Updates People Actually Read", "publisher": "Tandem Works", "minutes": 20, "description": "Turn a week of work into five lines your project stakeholders will read: what moved, what is blocked, and what you need from them.", "gold": ["communication", "project"], "pred": [{"skill": "communication", "conf": 0.94, "evidence": "five lines your project stakeholders will read"}, {"skill": "project", "conf": 0.72, "evidence": "what is blocked"}]}, {"id": 13, "title": "Anti-Bribery and Corruption Essentials", "publisher": "Meridian Compliance", "minutes": 30, "description": "What counts as a bribe, how gifts and hospitality are treated under anti-bribery laws, and how to raise a concern without fear of retaliation.", "gold": ["compliance"], "pred": [{"skill": "compliance", "conf": 0.97, "evidence": "under anti-bribery laws"}]}, {"id": 14, "title": "Reading a Profit and Loss Statement", "publisher": "Ledgerwise", "minutes": 30, "description": "Walk line by line through a profit and loss statement, from revenue to net income, and learn which numbers a manager can actually influence.", "gold": ["finance"], "pred": [{"skill": "finance", "conf": 0.96, "evidence": "a profit and loss statement"}]}, {"id": 15, "title": "Ladder Safety and Working at Heights", "publisher": "Keystone Safety Media", "minutes": 25, "description": "Choose the right ladder, set it at a safe angle, and know when a task needs fall protection instead. Includes the most common causes of falls at work.", "gold": ["safety"], "pred": [{"skill": "safety", "conf": 0.97, "evidence": "fall protection"}]}, {"id": 16, "title": "Coaching Conversations for Supervisors", "publisher": "Halden & Rowe", "minutes": 45, "description": "A practical model for one-to-one coaching: asking open questions, giving specific feedback, and agreeing on next steps your direct reports own.", "gold": ["leadership", "communication"], "pred": [{"skill": "leadership", "conf": 0.92, "evidence": "your direct reports"}, {"skill": "communication", "conf": 0.86, "evidence": "giving specific feedback"}]}, {"id": 17, "title": "Responsible AI Use Policy Walkthrough", "publisher": "Meridian Compliance", "minutes": 20, "description": "Walk through your organization's acceptable-use rules for AI tools: which tools are approved, what data may be entered, and how to disclose AI-assisted work.", "gold": ["ai", "compliance"], "pred": [{"skill": "ai", "conf": 0.94, "evidence": "acceptable-use rules for AI tools"}, {"skill": "privacy", "conf": 0.77, "evidence": "what data may be entered"}]}, {"id": 18, "title": "Building Dashboards Your Stakeholders Trust", "publisher": "Gridline Academy", "minutes": 50, "description": "Choose the right chart for each question, label units clearly, and explain the numbers to stakeholders who were not in the analysis.", "gold": ["data", "communication"], "pred": [{"skill": "data", "conf": 0.93, "evidence": "Choose the right chart"}, {"skill": "communication", "conf": 0.68, "evidence": "explain the numbers to stakeholders"}]}, {"id": 19, "title": "Serving Customers with Disabilities", "publisher": "Clearwater Training", "minutes": 30, "description": "Offer accessible service in person, by phone, and online, and learn respectful language for asking a customer what support they need.", "gold": ["service", "inclusion"], "pred": [{"skill": "service", "conf": 0.91, "evidence": "asking a customer what support they need"}, {"skill": "inclusion", "conf": 0.79, "evidence": "accessible service"}]}, {"id": 20, "title": "Hazard Communication (HazCom) Training", "publisher": "Keystone Safety Media", "minutes": 40, "description": "Read safety data sheets and container labels, store chemicals correctly, and meet the training requirements of OSHA's Hazard Communication Standard.", "gold": ["safety", "compliance"], "pred": [{"skill": "safety", "conf": 0.95, "evidence": "store chemicals correctly"}, {"skill": "compliance", "conf": 0.87, "evidence": "OSHA's Hazard Communication Standard"}]}, {"id": 21, "title": "Running Effective Meetings", "publisher": "Tandem Works", "minutes": 25, "description": "Send an agenda people read, keep discussions on track, and close every meeting with clear action items and owners.", "gold": ["communication"], "pred": [{"skill": "communication", "conf": 0.89, "evidence": "keep discussions on track"}, {"skill": "project", "conf": 0.84, "evidence": "clear action items and owners"}]}, {"id": 22, "title": "Introduction to SQL for Analysts", "publisher": "Gridline Academy", "minutes": 60, "description": "Write SELECT queries, join tables, and aggregate results with GROUP BY to answer everyday business questions from a database.", "gold": ["data"], "pred": [{"skill": "data", "conf": 0.97, "evidence": "Write SELECT queries"}]}, {"id": 23, "title": "Negotiating Vendor Contracts", "publisher": "Ledgerwise", "minutes": 35, "description": "Prepare for a vendor negotiation, compare pricing terms across bids, and hold your position on what matters while staying on good terms.", "gold": ["finance", "communication"], "pred": [{"skill": "finance", "conf": 0.74, "evidence": "compare pricing terms across bids"}, {"skill": "communication", "conf": 0.71, "evidence": "hold your position on what matters"}]}, {"id": 24, "title": "Mindfulness Breaks at Work", "publisher": "Stillwater Learning", "minutes": 15, "description": "Short guided exercises you can do between meetings to reset your attention and lower stress during a busy day.", "gold": ["wellbeing"], "pred": [{"skill": "wellbeing", "conf": 0.93, "evidence": "lower stress during a busy day"}]}, {"id": 25, "title": "Password Managers and Multi-Factor Setup", "publisher": "Northbridge Learning", "minutes": 15, "description": "Set up a password manager, turn on multi-factor authentication for work accounts, and recognize the warning signs of a compromised login.", "gold": ["privacy"], "pred": [{"skill": "privacy", "conf": 0.95, "evidence": "turn on multi-factor authentication"}]}, {"id": 26, "title": "Writing Clear Incident Reports", "publisher": "Keystone Safety Media", "minutes": 25, "description": "What to record after a workplace injury or near miss, and how to write clear, factual incident reports that help prevent the next one.", "gold": ["safety", "communication"], "pred": [{"skill": "safety", "conf": 0.88, "evidence": "after a workplace injury or near miss"}, {"skill": "communication", "conf": 0.83, "evidence": "write clear, factual incident reports"}]}, {"id": 27, "title": "Customer Feedback Surveys That Work", "publisher": "Clearwater Training", "minutes": 35, "description": "Design short surveys that customers finish, analyze response rates and scores over time, and turn customer feedback into a list of fixes.", "gold": ["service", "data"], "pred": [{"skill": "service", "conf": 0.86, "evidence": "turn customer feedback into a list of fixes"}, {"skill": "data", "conf": 0.78, "evidence": "analyze response rates and scores over time"}, {"skill": "communication", "conf": 0.57, "evidence": "Design short surveys"}]}, {"id": 28, "title": "Managing Remote Teams", "publisher": "Halden & Rowe", "minutes": 40, "description": "Set expectations for a distributed team, run weekly video check-ins that are worth the time, and evaluate performance fairly when you can’t see people work.", "gold": ["leadership"], "pred": [{"skill": "leadership", "conf": 0.94, "evidence": "evaluate performance fairly"}, {"skill": "communication", "conf": 0.74, "evidence": "weekly video check-ins"}]}, {"id": 29, "title": "Expense Policy and Reimbursement", "publisher": "Ledgerwise", "minutes": 15, "description": "How to submit expenses correctly the first time, which purchases the company expense policy allows, and what receipts auditors expect to see.", "gold": ["finance", "compliance"], "pred": [{"skill": "finance", "conf": 0.89, "evidence": "submit expenses correctly"}, {"skill": "compliance", "conf": 0.82, "evidence": "which purchases the company expense policy allows"}]}, {"id": 30, "title": "Machine Learning for Business Teams", "publisher": "Lumen Path", "minutes": 45, "description": "A plain-language look at how machine learning models make predictions, why the quality of training data matters, and how to question a model’s output.", "gold": ["ai", "data"], "pred": [{"skill": "ai", "conf": 0.95, "evidence": "how machine learning models make predictions"}, {"skill": "data", "conf": 0.8, "evidence": "the quality of training data"}]}, {"id": 31, "title": "Unconscious Bias at Work", "publisher": "Stillwater Learning", "minutes": 30, "description": "Learn how quick judgments shape decisions about colleagues, and practice simple habits that make meetings and reviews fairer for everyone.", "gold": ["inclusion"], "pred": [{"skill": "inclusion", "conf": 0.96, "evidence": "make meetings and reviews fairer for everyone"}]}, {"id": 32, "title": "Project Risk Registers", "publisher": "Tandem Works", "minutes": 30, "description": "Build a risk register, rate each risk by likelihood and cost impact, and assign owners so problems are handled before they delay the launch.", "gold": ["project"], "pred": [{"skill": "project", "conf": 0.93, "evidence": "Build a risk register"}, {"skill": "finance", "conf": 0.61, "evidence": "cost impact"}]}, {"id": 33, "title": "Safety Walks for First-Line Supervisors", "publisher": "Keystone Safety Media", "minutes": 20, "description": "Supervisors learn to run a weekly safety walk, coach their crew on what they find, and follow up until each issue is closed.", "gold": ["safety", "leadership"], "pred": [{"skill": "safety", "conf": 0.94, "evidence": "run a weekly safety walk"}]}, {"id": 34, "title": "Building Resilience After Setbacks", "publisher": "Stillwater Learning", "minutes": 25, "description": "Practical tools for recovering from a missed goal or a hard week: reframing, asking for support, and planning the next small step.", "gold": ["wellbeing"], "pred": [{"skill": "wellbeing", "conf": 0.91, "evidence": "recovering from a missed goal or a hard week"}]}, {"id": 35, "title": "Presenting Data to Executives", "publisher": "Gridline Academy", "minutes": 40, "description": "Lead with the decision, show only the charts that support it, and handle tough questions in a short presentation to senior leaders.", "gold": ["communication", "data"], "pred": [{"skill": "communication", "conf": 0.92, "evidence": "a short presentation to senior leaders"}, {"skill": "data", "conf": 0.87, "evidence": "show only the charts that support it"}]}, {"id": 36, "title": "Export Controls Basics", "publisher": "Meridian Compliance", "minutes": 25, "description": "Which products, software, and technical data fall under export control regulations, and the screening steps to take before shipping or sharing.", "gold": ["compliance"], "pred": [{"skill": "compliance", "conf": 0.9, "evidence": "export control regulations"}]}]}</script>
 <script>
 (() => {
   const D = JSON.parse(document.getElementById('data').textContent);
-  const S = D.skills, C = D.courses, N = C.length;
-  const state = { t: 0.85, sel: 1, filter: 'all', reviews: {} };
+  const S = D.skills, DEF = D.definitions, C = D.courses, N = C.length, KEYS = Object.keys(S);
+  const STORE = 'skillmapper.reviews.v1';
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { saved = {}; }
+  const state = { t: 0.85, sel: 1, filter: 'all', q: '', skill: '', reviews: saved, qi: 0, spot: null };
+  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(state.reviews)); } catch (e) {} };
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const fmt = x => x.toFixed(2);
+  const nf = x => Math.round(x).toLocaleString('en-US');
   const minConf = c => Math.min(...c.pred.map(p => p.conf));
   const predSet = c => c.pred.map(p => p.skill);
   const same = (a, b) => a.length === b.length && a.every(x => b.includes(x));
@@ -276,22 +499,23 @@ footer p{margin:4px 0}
   const finalTags = c => state.reviews[c.id] ? state.reviews[c.id] : predSet(c);
   const LO = 0.5, HI = 1.0, pos = v => ((v - LO) / (HI - LO)) * 100;
   const statusText = { auto: 'Approved', review: 'Needs review', done: 'Reviewed' };
+  const names = ks => ks.map(k => S[k]);
+  const joinAnd = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  document.querySelectorAll('[data-n]').forEach(e => e.textContent = N);
 
-  // ruler
+  /* ruler */
   const ruler = $('ruler');
   [0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
     const t = document.createElement('span'); t.className = 'tick'; t.style.left = pos(v) + '%'; t.textContent = v.toFixed(1); ruler.appendChild(t);
   });
   const pts = C.map(c => {
-    const v = minConf(c);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pt';
-    b.style.left = pos(v) + '%';
-    b.setAttribute('aria-label', c.title + ', lowest tag confidence ' + fmt(v));
+    b.setAttribute('aria-label', c.title + ', lowest tag confidence ' + fmt(minConf(c)));
     b.addEventListener('click', () => select(c.id, true));
     ruler.appendChild(b); return b;
   });
   function layoutPts() {
-    const w = ruler.clientWidth, size = w < 420 ? 10 : 14, gap = size + 3, levels = [];
+    const w = ruler.clientWidth, size = w < 420 ? 10 : 13, gap = size + 3, levels = [];
     C.map((c, i) => [minConf(c), i]).sort((a, b) => a[0] - b[0]).forEach(([v, i]) => {
       const x = (pos(v) / 100) * w;
       let lv = levels.findIndex(last => x - last >= gap);
@@ -299,91 +523,205 @@ footer p{margin:4px 0}
       const p = pts[i]; p.style.width = p.style.height = size + 'px'; p.style.marginLeft = (-size / 2) + 'px';
       p.style.left = pos(v) + '%'; p.style.bottom = (38 + lv * gap) + 'px';
     });
+    ruler.style.height = Math.max(118, 38 + levels.length * gap + 34) + 'px';
   }
   layoutPts(); addEventListener('resize', layoutPts);
 
+  const autoAt = t => C.filter(c => minConf(c) >= t);
+  const wrongPred = c => !same(predSet(c), c.gold);
+
   function renderRuler() {
     $('zone').style.left = pos(state.t) + '%';
-    C.forEach((c, i) => {
-      pts[i].classList.toggle('bad', !same(finalTags(c), c.gold));
-      pts[i].classList.toggle('sel', c.id === state.sel);
-    });
-    const auto = C.filter(c => !state.reviews[c.id] && minConf(c) >= state.t);
-    const autoBad = auto.filter(c => !same(predSet(c), c.gold)).length;
+    C.forEach((c, i) => { pts[i].classList.toggle('bad', !same(finalTags(c), c.gold)); pts[i].classList.toggle('sel', c.id === state.sel); });
+    const auto = C.filter(c => status(c) === 'auto');
+    const autoBad = auto.filter(wrongPred).length;
     const queue = C.filter(c => status(c) === 'review').length;
     const done = Object.keys(state.reviews).length;
-    const wrong = autoBad === 0 ? 'none of them are wrong'
-      : `<b class="bad">${autoBad}</b> of them ${autoBad === 1 ? 'is' : 'are'} wrong`;
+    const wrong = autoBad === 0 ? 'none of them are wrong' : `<b class="bad">${autoBad}</b> of them ${autoBad === 1 ? 'is' : 'are'} wrong`;
     $('summary').innerHTML = `At a threshold of <b>${fmt(state.t)}</b>, <b>${auto.length}</b> of ${N} courses are approved without a person, and ${wrong}. <b>${queue}</b> ${queue === 1 ? 'waits' : 'wait'} for a reviewer.`;
-    $('reviewed-note').textContent = done ? `You’ve reviewed ${done} ${done === 1 ? 'course' : 'courses'} in this session.` : '';
+    $('reviewed-note').textContent = done ? `You’ve reviewed ${done} ${done === 1 ? 'course' : 'courses'}. Reviewed courses keep your tags at any threshold.` : '';
   }
 
+  function renderPipe() {
+    const tags = C.reduce((s, c) => s + c.pred.length, 0);
+    const auto = C.filter(c => status(c) === 'auto').length, q = C.filter(c => status(c) === 'review').length, done = Object.keys(state.reviews).length;
+    $('p1').textContent = `${N} courses`;
+    $('p2').textContent = `${tags} tags suggested`;
+    $('p3').textContent = `${auto} approved, ${q} to review`;
+    $('p4').textContent = done ? `${done} reviewed so far` : 'Nothing reviewed yet';
+    $('p5').textContent = state.spot ? `Last check: ${state.spot.bad} of ${state.spot.n} wrong` : 'No spot check run yet';
+  }
+
+  /* trade-off chart */
+  function renderChart() {
+    const W = 560, H = 250, L = 34, R = 12, T = 12, B = 30, iw = W - L - R, ih = H - T - B;
+    const xs = []; for (let t = 0.5; t <= 1.0001; t += 0.01) xs.push(+t.toFixed(2));
+    const X = t => L + (t - 0.5) / 0.5 * iw, Y = v => T + ih - v / N * ih;
+    const a = xs.map(t => autoAt(t).length), b = xs.map(t => autoAt(t).filter(wrongPred).length);
+    const line = arr => arr.map((v, i) => (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+    const area = line(a) + ` L${X(1)} ${Y(0)} L${X(0.5)} ${Y(0)} Z`;
+    let g = '';
+    [0, Math.round(N / 2), N].forEach(v => { g += `<line class="grid" x1="${L}" x2="${L + iw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
+    [0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(t => { g += `<text class="ax" x="${X(t)}" y="${H - 8}" text-anchor="middle">${t.toFixed(1)}</text>`; });
+    const ci = xs.indexOf(+state.t.toFixed(2)), ca = a[ci], cb = b[ci];
+    $('chart').innerHTML = g + `<path class="a-auto" d="${area}"/><path class="l-auto" d="${line(a)}"/><path class="l-bad" d="${line(b)}"/>
+      <line class="cur" x1="${X(state.t)}" x2="${X(state.t)}" y1="${T}" y2="${T + ih}"/>
+      <circle cx="${X(state.t)}" cy="${Y(ca)}" r="5" fill="var(--pen)" stroke="var(--sheet)" stroke-width="2"/>
+      <circle cx="${X(state.t)}" cy="${Y(cb)}" r="5" fill="var(--flag)" stroke="var(--sheet)" stroke-width="2"/>
+`;
+  }
+
+  /* estimator */
+  function renderEst() {
+    const n = Math.max(0, +$('e-n').value || 0), m = Math.max(0, +$('e-m').value || 0), r = Math.max(0, +$('e-r').value || 0), sp = Math.min(100, Math.max(0, +$('e-s').value || 0)) / 100;
+    const auto = autoAt(state.t), share = auto.length / N, errRate = auto.length ? auto.filter(wrongPred).length / auto.length : 0;
+    const manual = n * m / 60, withAI = (n * (1 - share) * r + n * share * sp * r) / 60, saved = manual - withAI;
+    const slip = n * share * errRate, caught = slip * sp;
+    $('est-out').innerHTML = `Tagging <b>${nf(n)}</b> courses by hand takes about <b>${nf(manual)}</b> hours. At a threshold of <b>${fmt(state.t)}</b>, ${Math.round(share * 100)}% would be approved automatically, and people would spend about <b>${nf(withAI)}</b> hours on review and spot checks, saving roughly <b>${nf(Math.max(0, saved))}</b> hours.` +
+      (slip > 0 ? ` At this sample’s error rate, about <b>${nf(slip)}</b> approved courses would carry a wrong tag, and spot checks would surface about <b>${nf(caught)}</b> of them.` : ` In this sample, no approved course has a wrong tag at this threshold.`);
+  }
+  ['e-n', 'e-m', 'e-r', 'e-s'].forEach(id => $(id).addEventListener('input', renderEst));
+
+  /* catalog */
+  const skSel = $('sk'); KEYS.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = S[k]; skSel.appendChild(o); });
+  function visible() {
+    const q = state.q.toLowerCase();
+    return C.filter(c => (state.filter === 'all' || status(c) === state.filter || (state.filter === 'auto' && status(c) === 'done'))
+      && (!q || (c.title + ' ' + c.description + ' ' + c.publisher).toLowerCase().includes(q))
+      && (!state.skill || finalTags(c).includes(state.skill) || c.gold.includes(state.skill)));
+  }
   function renderList() {
-    const rows = C.filter(c => state.filter === 'all' || status(c) === state.filter || (state.filter === 'auto' && status(c) === 'done'));
+    const rows = visible();
+    $('count').textContent = `${rows.length} of ${N} courses`;
     $('items').innerHTML = rows.length ? rows.map(c => {
       const s = status(c);
       return `<button type="button" class="item" data-id="${c.id}" aria-current="${c.id === state.sel}">
         <div class="item-title">${esc(c.title)}</div>
-        <div class="item-meta"><span>${esc(c.publisher)}</span><span class="status ${s}">${statusText[s]}</span></div></button>`;
-    }).join('') : `<div class="empty">${state.filter === 'review' ? 'Nothing is waiting for review at this threshold. Lower the threshold to send more courses to a person.' : 'No courses are approved at this threshold. Lower it to approve more automatically.'}</div>`;
+        <div class="item-meta"><span>${esc(c.publisher)}</span><span class="status ${s}">${statusText[s]}</span></div>
+        <div class="item-tags">${finalTags(c).map(k => `<span class="mini">${esc(S[k])}</span>`).join('')}</div></button>`;
+    }).join('') : `<div class="empty">No courses match these filters. Clear the search or pick a different status.</div>`;
   }
-
   function highlight(desc, evs) {
     const spans = evs.map(e => [desc.indexOf(e), desc.indexOf(e) + e.length]).filter(s => s[0] >= 0).sort((a, b) => a[0] - b[0]);
     let out = '', i = 0;
     spans.forEach(([a, b]) => { if (a < i) return; out += esc(desc.slice(i, a)) + '<mark>' + esc(desc.slice(a, b)) + '</mark>'; i = b; });
     return out + esc(desc.slice(i));
   }
-
+  function verdictOf(c, fin) {
+    const missing = names(c.gold.filter(g => !fin.includes(g))), extra = names(fin.filter(g => !c.gold.includes(g)));
+    const ok = !missing.length && !extra.length;
+    const txt = ok ? 'The current tags match the reference labels.'
+      : 'The current tags differ from the reference labels' + (missing.length ? `: missing ${joinAnd(missing)}` : '') + (extra.length ? `${missing.length ? ';' : ':'} ${joinAnd(extra)} shouldn’t be there` : '') + '.';
+    return { ok, txt, missing, extra };
+  }
+  function checksHtml(fin, id) {
+    return `<div class="checks" id="${id}">` + KEYS.map(k => `<label><input type="checkbox" value="${k}" ${fin.includes(k) ? 'checked' : ''}>${esc(S[k])}</label>`).join('') + '</div>';
+  }
   function renderCard() {
-    const c = C.find(x => x.id === state.sel), s = status(c), fin = finalTags(c);
+    const c = C.find(x => x.id === state.sel), s = status(c), fin = finalTags(c), v = verdictOf(c, fin);
     const tags = c.pred.map(p => {
       const low = p.conf < state.t;
       return `<div class="tag"><div><div class="tag-name">${esc(S[p.skill])}</div><div class="tag-ev">“${esc(p.evidence)}”</div></div>
         <div class="bar" aria-hidden="true"><i class="${low ? 'low' : ''}" style="width:${p.conf * 100}%"></i><span class="thr" style="left:${state.t * 100}%"></span></div>
         <div class="conf tnum">${fmt(p.conf)}</div></div>`;
     }).join('');
-    const missing = c.gold.filter(g => !fin.includes(g)).map(g => S[g]);
-    const extra = fin.filter(g => !c.gold.includes(g)).map(g => S[g]);
-    const ok = !missing.length && !extra.length;
-    const verdict = ok ? 'The current tags match the reference labels.'
-      : 'The current tags differ from the reference labels' + (missing.length ? `: missing ${missing.join(' and ')}` : '') + (extra.length ? `${missing.length ? ';' : ':'} ${extra.join(' and ')} shouldn’t be there` : '') + '.';
     let review = '';
-    if (s !== 'auto') {
-      const checks = Object.keys(S).map(k => `<label><input type="checkbox" value="${k}" ${fin.includes(k) ? 'checked' : ''}>${esc(S[k])}</label>`).join('');
-      review = s === 'review'
-        ? `<div class="reviewbox"><p>At least one tag is below the threshold, so a person decides. Keep or change the suggested tags.</p>
-            <div class="checks" id="checks">${checks}</div>
-            <div class="actions"><button class="btn" type="button" id="save">Save tags</button><button class="btn ghost" type="button" id="accept">Accept as suggested</button></div></div>`
-        : `<div class="reviewbox"><p>You reviewed this course and saved: ${fin.map(k => esc(S[k])).join(', ') || 'no tags'}.</p>
-            <div class="actions"><button class="btn ghost" type="button" id="undo">Undo review</button></div></div>`;
-    }
-    $('card').innerHTML = `<div class="card-top"><div><h3>${esc(c.title)}</h3><div class="pub">${esc(c.publisher)}, ${c.minutes} minutes</div></div>
-        <span class="badge ${s}">${statusText[s]}</span></div>
+    if (s === 'review') review = `<div class="reviewbox"><p>At least one tag is below the threshold, so a person decides. Keep or change the suggested tags.</p>${checksHtml(fin, 'checks')}
+      <div class="actions"><button class="btn" type="button" id="save">Save tags</button><button class="btn ghost" type="button" id="accept">Accept as suggested</button></div></div>`;
+    if (s === 'done') review = `<div class="reviewbox"><p>You reviewed this course and saved: ${esc(names(fin).join(', ') || 'no tags')}.</p><div class="actions"><button class="btn ghost" type="button" id="undo">Undo review</button></div></div>`;
+    $('card').innerHTML = `<div class="card-top"><div><h3>${esc(c.title)}</h3><div class="pub">${esc(c.publisher)}, ${c.minutes} minutes</div></div><span class="badge ${s}">${statusText[s]}</span></div>
       <p class="desc">${highlight(c.description, c.pred.map(p => p.evidence))}</p>
       <div class="tags">${tags}</div>
-      <div class="ref">Reference labels: <b>${c.gold.map(g => esc(S[g])).join(', ')}</b></div>
-      <div class="verdict ${ok ? 'ok' : 'bad'}">${esc(verdict)}</div>${review}`;
-    const save = $('save'), accept = $('accept'), undo = $('undo');
-    if (save) save.onclick = () => { state.reviews[c.id] = [...$('checks').querySelectorAll('input:checked')].map(i => i.value); renderAll(); };
-    if (accept) accept.onclick = () => { state.reviews[c.id] = predSet(c); renderAll(); };
-    if (undo) undo.onclick = () => { delete state.reviews[c.id]; renderAll(); };
+      <div class="ref">Reference labels: <b>${esc(names(c.gold).join(', '))}</b></div>
+      <div class="verdict ${v.ok ? 'ok' : 'bad'}">${esc(v.txt)}</div>${review}`;
+    if ($('save')) $('save').onclick = () => saveReview(c.id, [...$('checks').querySelectorAll('input:checked')].map(i => i.value));
+    if ($('accept')) $('accept').onclick = () => saveReview(c.id, predSet(c));
+    if ($('undo')) $('undo').onclick = () => { delete state.reviews[c.id]; persist(); renderAll(); };
   }
 
-  function select(id, scroll) {
-    state.sel = id; renderAll();
-    if (scroll) $('card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  /* review queue */
+  const queueList = () => C.filter(c => status(c) === 'review');
+  const queueTotal = () => C.filter(c => minConf(c) < state.t).length;
+  function renderQueue() {
+    const list = queueList(), total = queueTotal(), done = total - list.length;
+    const head = `<div class="q-head"><div class="q-prog"><span class="tnum">${done} of ${total} reviewed at this threshold</span><div class="bar"><i style="width:${total ? done / total * 100 : 0}%"></i></div></div>
+      <div style="color:var(--muted);font-size:13.5px">Shortcuts: accept <span class="kbd">A</span> save <span class="kbd">S</span> skip <span class="kbd">N</span></div></div>`;
+    if (!list.length) {
+      $('queue').innerHTML = head + `<div class="q-empty">${total ? '<b>The queue is clear.</b> Every course below the threshold has been reviewed. Lower the threshold to send more courses to review, or check the corrections log below.' : '<b>Nothing to review.</b> At this threshold every course is approved automatically. Raise the threshold to send uncertain courses to a person.'}</div>`;
+      return;
+    }
+    state.qi = state.qi % list.length; const c = list[state.qi];
+    const sugg = c.pred.map(p => `<div class="sugg"><span>${esc(S[p.skill])}</span><span class="c tnum ${p.conf < state.t ? 'low' : ''}">${fmt(p.conf)}</span></div>`).join('');
+    $('queue').innerHTML = head + `<div class="q-body"><div class="q-text"><div class="pub">${state.qi + 1} of ${list.length} waiting, ${esc(c.publisher)}</div><h3 style="margin-top:6px">${esc(c.title)}</h3>
+        <p class="desc">${highlight(c.description, c.pred.map(p => p.evidence))}</p>
+        <div class="why">In the queue because ${joinAnd(c.pred.filter(p => p.conf < state.t).map(p => `<b>${esc(S[p.skill])}</b> is at ${fmt(p.conf)}`))}, below the ${fmt(state.t)} threshold. Highlighted phrases are what the model based its tags on.</div></div>
+      <div class="q-side"><h4>Suggested by the model</h4>${sugg}<h4 style="margin-top:18px">Your tags</h4>${checksHtml(predSet(c), 'qchecks')}
+        <div class="actions"><button class="btn" type="button" id="q-accept">Accept suggestions<span class="kbd">A</span></button><button class="btn ghost" type="button" id="q-save">Save changes<span class="kbd">S</span></button><button class="btn ghost" type="button" id="q-skip">Skip<span class="kbd">N</span></button></div></div></div>`;
+    $('q-accept').onclick = () => saveReview(c.id, predSet(c));
+    $('q-save').onclick = () => saveReview(c.id, [...$('qchecks').querySelectorAll('input:checked')].map(i => i.value));
+    $('q-skip').onclick = () => { state.qi++; renderQueue(); };
   }
-  function renderAll() { renderRuler(); renderList(); renderCard(); }
+  let queueInView = false;
+  new IntersectionObserver(es => es.forEach(e => queueInView = e.isIntersecting), { threshold: 0.4 }).observe($('queue'));
+  addEventListener('keydown', e => {
+    if (!queueInView || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase(), id = { a: 'q-accept', s: 'q-save', n: 'q-skip' }[k];
+    if (id && $(id)) { e.preventDefault(); $(id).click(); }
+  });
+  function saveReview(id, tags) { state.reviews[id] = tags; persist(); renderAll(); }
 
-  $('thr').addEventListener('input', e => { state.t = parseFloat(e.target.value); renderAll(); });
-  $('items').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) select(+b.dataset.id, false); });
-  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
-    state.filter = b.dataset.f; document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList();
-  }));
-  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { select(+b.dataset.goto, true); }));
+  /* findings */
+  function renderSkills() {
+    const rows = KEYS.map(k => {
+      let tp = 0, fp = 0, fn = 0;
+      C.forEach(c => { const p = predSet(c).includes(k), g = c.gold.includes(k); if (p && g) tp++; else if (p) fp++; else if (g) fn++; });
+      const prec = tp + fp ? tp / (tp + fp) : null, rec = tp + fn ? tp / (tp + fn) : null;
+      return { k, n: tp + fn, tp, fp, fn, prec, rec };
+    }).sort((a, b) => (b.fp + b.fn) - (a.fp + a.fn) || b.n - a.n);
+    const meter = v => v === null ? '<span style="color:var(--muted)">n/a</span>' : `<div class="meter"><div class="bar"><i class="${v < 0.75 ? 'low' : ''}" style="width:${v * 100}%"></i></div><b>${Math.round(v * 100)}%</b></div>`;
+    const note = r => {
+      const parts = []; if (r.fp) parts.push(`suggested wrongly ${r.fp}×`); if (r.fn) parts.push(`missed ${r.fn}×`);
+      return parts.length ? `<span class="note warn">${parts.join(', ')}</span>` : '<span class="note fine2">No mistakes</span>';
+    };
+    $('skills-table').innerHTML = `<thead><tr><th>Skill</th><th>Courses</th><th>Precision</th><th>Recall</th><th>Notes</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td><div class="sk">${esc(S[r.k])}</div><div class="df">${esc(DEF[r.k])}</div></td><td>${r.n}</td><td>${meter(r.prec)}</td><td>${meter(r.rec)}</td><td>${note(r)}</td></tr>`).join('') + '</tbody>';
+  }
+  function renderErrors() {
+    let extra = 0, missing = 0, courses = 0;
+    C.forEach(c => { const p = predSet(c), e = p.filter(x => !c.gold.includes(x)).length, m = c.gold.filter(x => !p.includes(x)).length; extra += e; missing += m; if (e || m) courses++; });
+    $('err-text').innerHTML = `<p>${courses} of ${N} courses don’t match their reference labels. Across them, the model added <b>${extra}</b> tags that shouldn’t be there and missed <b>${missing}</b> that should. Communication is the tag it adds most often by mistake, and Leadership &amp; Management goes wrong in both directions: added when a course is merely <em>for</em> managers, missed when it’s about managing.</p>`;
+    const tot = extra + missing || 1;
+    $('split').innerHTML = `<i class="s1" style="width:${extra / tot * 100}%"></i><i class="s2" style="width:${missing / tot * 100}%"></i>`;
+  }
+  $('spot-btn').addEventListener('click', () => {
+    const pool = C.filter(c => status(c) === 'auto');
+    if (!pool.length) { state.spot = null; $('spot-out').textContent = 'No courses are approved automatically at this threshold, so there is nothing to sample. Lower the threshold first.'; $('spot-list').innerHTML = ''; renderPipe(); return; }
+    const pick = pool.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).slice(0, 5).map(x => x[1]);
+    const bad = pick.filter(wrongPred);
+    state.spot = { n: pick.length, bad: bad.length };
+    $('spot-out').innerHTML = bad.length ? `Found <b>${bad.length}</b> ${bad.length === 1 ? 'problem' : 'problems'} in ${pick.length} approved courses.` : `All ${pick.length} sampled courses match their reference labels. Draw again to sample a different set.`;
+    $('spot-list').innerHTML = pick.map(c => { const v = verdictOf(c, predSet(c));
+      return `<div><button class="linkbtn" data-goto="${c.id}">${esc(c.title)}</button>${v.ok ? '<span class="v-ok">Matches</span>' : `<span class="v-bad">${esc([v.missing.length ? 'Missing ' + joinAnd(v.missing) : '', v.extra.length ? 'Extra ' + joinAnd(v.extra) : ''].filter(Boolean).join('; '))}</span>`}</div>`; }).join('');
+    renderPipe();
+  });
+  function renderLog() {
+    const ids = Object.keys(state.reviews).map(Number).sort((a, b) => a - b);
+    $('log').innerHTML = ids.length ? ids.map(id => {
+      const c = C.find(x => x.id === id), fin = state.reviews[id], p = predSet(c);
+      const add = fin.filter(x => !p.includes(x)), rm = p.filter(x => !fin.includes(x)), ok = same(fin, c.gold);
+      const change = add.length || rm.length ? [add.length ? `<span class="add">added ${esc(joinAnd(names(add)))}</span>` : '', rm.length ? `<span class="rm">removed ${esc(joinAnd(names(rm)))}</span>` : ''].filter(Boolean).join(', ') : 'accepted as suggested';
+      return `<div><button class="linkbtn" data-goto="${id}">${esc(c.title)}</button>: ${change}${ok ? '' : ' <span style="color:var(--muted)">(still differs from the reference labels)</span>'}</div>`;
+    }).join('') : '<div style="color:var(--muted)">No corrections yet. Reviews you save in the catalog or the review queue appear here.</div>';
+  }
+  $('csv-btn').addEventListener('click', () => {
+    const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+    const rows = [['id', 'title', 'status', 'tags', 'reference_labels', 'matches_reference']].concat(C.map(c => [c.id, c.title, statusText[status(c)], names(finalTags(c)).join('; '), names(c.gold).join('; '), same(finalTags(c), c.gold) ? 'yes' : 'no']));
+    const blob = new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'skill-mapper-tags.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('clear-btn').addEventListener('click', () => { state.reviews = {}; persist(); renderAll(); });
 
-  // keyword baseline
+  /* baseline */
   const kwTags = text => {
     const d = text.toLowerCase(), hits = {};
     Object.entries(D.keywords).forEach(([s, ws]) => ws.forEach(w => {
@@ -391,8 +729,7 @@ footer p{margin:4px 0}
     }));
     return hits;
   };
-  const modelRight = C.filter(c => same(predSet(c), c.gold)).length;
-  const kwRight = C.filter(c => same(Object.keys(kwTags(c.description)), c.gold)).length;
+  const modelRight = C.filter(c => same(predSet(c), c.gold)).length, kwRight = C.filter(c => same(Object.keys(kwTags(c.description)), c.gold)).length;
   $('score').innerHTML = [['Model', modelRight, ''], ['Keyword matching', kwRight, 'kw']].map(([n, v, cl]) =>
     `<div class="score-row"><span>${n}</span><div class="bar"><i class="${cl}" style="width:${v / N * 100}%"></i></div><span>${v} of ${N}</span></div>`).join('');
   $('try-btn').addEventListener('click', () => {
@@ -403,7 +740,24 @@ footer p{margin:4px 0}
       : 'No keywords matched, so the baseline suggests no tags. A model would still read the meaning of the text.';
   });
 
-  renderAll();
+  /* wiring */
+  function select(id, scroll) {
+    state.sel = id; renderAll();
+    if (scroll) $('card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }
+  function renderAll() { renderRuler(); renderPipe(); renderChart(); renderEst(); renderList(); renderCard(); renderQueue(); renderLog(); }
+  $('thr').addEventListener('input', e => { state.t = parseFloat(e.target.value); renderAll(); });
+  $('items').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) select(+b.dataset.id, false); });
+  $('q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
+  $('sk').addEventListener('change', e => { state.skill = e.target.value; renderList(); });
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    state.filter = b.dataset.f; document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderList();
+  }));
+  document.addEventListener('click', e => { const g = e.target.closest('[data-goto]'); if (g) select(+g.dataset.goto, true); });
+  const links = [...document.querySelectorAll('.nav a.l')];
+  const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => navObs.observe(s));
+  renderSkills(); renderErrors(); renderAll();
 })();
 </script>
 </body>
