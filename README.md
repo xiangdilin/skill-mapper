@@ -5,7 +5,6 @@ A human-in-the-loop prototype for mapping a course catalog to skills. A model ma
 Built by Dakota Lin with Claude as the creative project for the OpenSesame AI Internship (Summer 2027).
 
 **Live site:** https://skill-mapper.xiangdi-lin.workers.dev  
-**Source:** https://github.com/xiangdilin/skill-mapper
 
 ## What it shows
 
